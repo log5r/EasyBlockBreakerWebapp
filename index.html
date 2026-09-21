@@ -24,9 +24,10 @@
       <p data-i18n="steel">WAVE 3 からは砕けない<b>剛鉄ブロック</b>が混ざります。玉をはじくだけでクリアの必要数には数えません。</p>
     </details>
     <p class="controls" data-i18n="controls"><span class="kbd">マウス / タッチ</span> <span class="kbd">← →</span> で操作 &nbsp; <span class="kbd">P</span> / <span class="kbd">Esc</span> ポーズ &nbsp; <span class="kbd">M</span> ミュート</p>
-    <div class="modes">
-      <button id="modeTimed" class="mode selected" data-i18n="modeTimed">タイムアタック<small>90 秒</small></button>
-      <button id="modeInfinite" class="mode" data-i18n="modeInfinite">無限モード<small>制限時間なし</small></button>
+    <div class="modes" role="group" aria-labelledby="modeLabel">
+      <span class="modeLabel" id="modeLabel" data-i18n="modeLabel">MODE</span>
+      <button id="modeTimed" class="mode selected" aria-pressed="true" data-i18n="modeTimed">タイムアタック<small>90 秒</small></button>
+      <button id="modeInfinite" class="mode" aria-pressed="false" data-i18n="modeInfinite">無限モード<small>制限時間なし</small></button>
     </div>
     <label class="toggle"><input type="checkbox" class="flashToggle" checked> <span data-i18n="flash">フラッシュエフェクト（ブロック破壊時の画面の光）</span></label>
     <label class="volume"><span data-i18n="volume">音量</span> <input type="range" class="volumeSlider" min="0" max="100" step="5" value="100"> <span class="volumeValue">100%</span></label>

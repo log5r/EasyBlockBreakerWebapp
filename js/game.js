@@ -217,8 +217,10 @@ function quitGame() {
 function selectMode(infinite, persist = true) {
   state.infinite = infinite; state.best = loadBest(infinite);
   if (persist) localStorage.setItem('rbb_mode', infinite ? 'infinite' : 'timed');
-  document.getElementById('modeTimed').classList[infinite ? 'remove' : 'add']('selected');
-  document.getElementById('modeInfinite').classList[infinite ? 'add' : 'remove']('selected');
+  for (const [id, on] of [['modeTimed', !infinite], ['modeInfinite', infinite]]) {
+    const el = document.getElementById(id);
+    el.classList.toggle('selected', on); el.setAttribute('aria-pressed', String(on));
+  }
 }
 function fmtTime(sec) {
   const s = Math.floor(sec), m = Math.floor(s / 60) % 60, h = Math.floor(s / 3600), pad = n => String(n).padStart(2, '0');
