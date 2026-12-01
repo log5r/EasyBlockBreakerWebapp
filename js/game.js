@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 
-const { W, H, HUD_H, WALL, L, Rgt, T, B, R, BASE_SPEED, MAX_SPEED, MIN_SPEED, WAVE_TIME_BONUS, WAVE_TIME_STEPS, WAVE_TIME_STEP_BONUS, ZONE_W, ZONE_MAX_ANGLE, TIME_LIMIT, MAX_BALLS, SCORE_MAX, SCORE_LIMIT_RETURN, REGROW_PER_HP, EXTRA_HP_MAX, DAMAGE_PER_MULT,
+const { W, HUD_H, WALL, L, Rgt, T, B, R, BASE_SPEED, MAX_SPEED, MIN_SPEED, WAVE_TIME_BONUS, WAVE_TIME_STEPS, WAVE_TIME_STEP_BONUS, ZONE_W, ZONE_MAX_ANGLE, TIME_LIMIT, MAX_BALLS, SCORE_MAX, SCORE_LIMIT_RETURN, REGROW_PER_HP, EXTRA_HP_MAX, DAMAGE_PER_MULT,
         STEEL_FROM_WAVE, STEEL_STEP, STEEL_MAX, STEEL_COLOR, ITEM_DROP_CHANCE, ITEM_DROUGHT_GRACE, ITEM_DROUGHT_RAMP, ITEM_DROP_COOLDOWN, MAX_FALLING_ITEMS, ITEM_W, ITEM_H, ITEM_GRAVITY, ITEM_MAX_FALL, MAX_MULTI_BALLS, ITEMS, clamp, rand, lerp, PALETTE } = window.EasyBlockBreaker;
 const { t, labelButton } = window.EasyBlockBreaker.i18n;
 const canvas = document.getElementById('c');
@@ -628,7 +628,7 @@ function update(dt) {
 
 const { render } = window.EasyBlockBreaker.createRenderer(canvas, state, multiplier, fmtTime, ballDamage);
 
-// ---------------------------------------------------------------- loop & layout
+// ---------------------------------------------------------------- loop
 let last = performance.now();
 function frame(now) {
   let dt = (now - last) / 1000; last = now;
@@ -638,11 +638,6 @@ function frame(now) {
   render();
   requestAnimationFrame(frame);
 }
-function fit() {
-  const vw = window.innerWidth, vh = window.innerHeight, s = Math.min(vw / W, vh / H) * 0.98;
-  canvas.style.width = (W * s) + 'px'; canvas.style.height = (H * s) + 'px';
-}
-window.addEventListener('resize', fit); fit();
 
 // idle demo before start: a ball rolling around so the board isn't empty
 state.balls = [newBall(W / 2, B - R - 40, 0.4, BASE_SPEED)];

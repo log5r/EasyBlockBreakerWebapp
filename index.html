@@ -9,6 +9,10 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="toolbar">
+  <button id="pauseBtn" class="hidden" title="ポーズ (P)" aria-label="ポーズ (P)">❚❚</button>
+  <button id="mute" title="ミュート (M)" aria-label="ミュート (M)">🔊</button>
+</div>
 <div id="wrap">
   <canvas id="c"></canvas>
   <div id="start" class="overlay">
@@ -55,8 +59,6 @@
     <label class="volume"><span data-i18n="volume">音量</span> <input type="range" class="volumeSlider" min="0" max="100" step="5" value="100"> <span class="volumeValue">100%</span></label>
     <p class="note"><span data-i18n="finishNote">「スコアを確定して終了」は今のスコアで結果画面へ（ベスト更新あり）。「やめる」はスコアを残さずタイトルに戻ります。</span></p>
   </div>
-  <button id="pauseBtn" class="hidden" title="ポーズ (P)" aria-label="ポーズ (P)">❚❚</button>
-  <button id="mute" title="ミュート (M)" aria-label="ミュート (M)">🔊</button>
 </div>
 
 <script src="js/core.js"></script>
